@@ -1,897 +1,554 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl">
+<html lang="he" dir="rtl" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>אחריות מול סמכות - אחיות מוסמכות</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <title>אחות מרכזת פיתוח מקצועי | פורטפוליו</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome לאייקונים -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- גופן עברי מודרני Rubik -->
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Rubik', 'sans-serif'],
+                    },
+                    colors: {
+                        medical: {
+                            light: '#3b82f6',
+                            DEFAULT: '#2563eb',
+                            dark: '#1e40af',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
 
     <style>
-        * {
-            box-sizing: border-box;
-        }
-
         body {
-            background-color: #0f172a; /* Slate 900 Dark Neutral Mode */
-            color: #f8fafc;
-            display: flex;
-            flex-direction: column;
-            gap: 40px;
-            margin: 0;
-            min-height: 100vh;
-            padding: 40px 0;
-            align-items: center;
-            justify-content: flex-start;
-            font-family: 'Heebo', sans-serif;
-        }
-
-        /* Slide Container: Strict 1280x720 dimensions with RTL direction */
-        .slide-container {
-            align-items: flex-start;
-            background-color: #1e293b; /* Slate 800 */
-            border-radius: 16px;
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3), 0 10px 10px -5px rgba(0, 0, 0, 0.3);
-            border: 1px solid #334155;
-            display: flex;
-            flex-direction: column;
-            gap: 40px;
-            height: 720px;
-            justify-content: center;
-            overflow: hidden;
-            padding: 60px 80px;
-            position: relative;
-            width: 1280px;
-            direction: rtl; /* Explicit global RTL */
-            text-align: right;
-            flex-shrink: 0;
-        }
-
-        /* Abstract visual elements & premium glow effects */
-        .slide-container::before {
-            background: radial-gradient(circle at 100% 0%, rgba(56, 189, 248, 0.12) 0%, transparent 60%);
-            content: '';
-            height: 100%;
-            left: 0;
-            position: absolute;
-            top: 0;
-            width: 100%;
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        .slide-container::after {
-            background: linear-gradient(90deg, transparent, #38bdf8 50%, transparent);
-            bottom: 30px;
-            content: '';
-            height: 2px;
-            left: 80px;
-            position: absolute;
-            right: 80px;
-            z-index: 0;
-            opacity: 0.3;
-        }
-
-        .slide-container > * {
-            position: relative;
-            z-index: 1;
-        }
-
-        h1, h2, h3, h4 {
-            color: #f8fafc; /* Slate 50 */
-            font-weight: 700;
-            font-family: 'Rubik', sans-serif;
-            margin: 0;
-            text-align: right;
-            direction: rtl;
-        }
-
-        span.highlight {
-            color: #38bdf8; /* Sky 400 modern teal */
-        }
-
-        p, .subtitle, li {
-            color: #cbd5e1; /* Slate 300 */
-            font-family: 'Heebo', sans-serif;
-            text-align: right;
-            direction: rtl;
-            line-height: 1.6;
-        }
-
-        h1 {
-            font-size: 64px;
-            line-height: 1.15;
-            letter-spacing: -0.02em;
-        }
-
-        .slide-title {
-            font-size: 44px;
-            line-height: 1.2;
-            width: 100%;
-            text-align: right;
-            margin-bottom: 10px;
-            border-bottom: 2px solid rgba(56, 189, 248, 0.2);
-            padding-bottom: 15px;
-        }
-
-        h3 {
-            font-size: 26px;
-            font-weight: 600;
-            margin-bottom: 12px;
-        }
-
-        li {
-            font-size: 19px;
-            font-weight: 400;
-            line-height: 1.5;
-            margin-bottom: 10px;
-        }
-
-        p {
-            font-size: 19px;
-            margin: 0 0 15px 0;
-        }
-
-        .subtitle {
-            font-size: 24px;
-            font-weight: 400;
-            color: #94a3b8;
-            margin-top: 20px;
-        }
-
-        /* Title Layout */
-        .title-layout {
-            text-align: center;
-            width: 100%;
-            direction: rtl;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .title-layout h1 {
-            text-align: center;
-            margin-bottom: 15px;
-        }
-
-        .title-layout .subtitle {
-            text-align: center;
-            max-width: 800px;
-        }
-
-        .content-area {
-            display: flex;
-            flex-direction: column;
-            flex-grow: 1;
-            width: 100%;
-            justify-content: center;
-        }
-
-        .two-column {
-            display: flex;
-            gap: 40px;
-            width: 100%;
-            align-items: center;
-        }
-
-        .two-column > div {
-            flex: 1;
-        }
-
-        .bullet-list {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-            width: 100%;
-        }
-
-        .bullet-list ul {
-            padding: 0;
-            margin: 0;
-            list-style: none;
-        }
-
-        .bullet-list li {
-            color: #f8fafc;
-            padding-right: 45px;
-            position: relative;
-            margin-bottom: 20px;
-            font-size: 20px;
-            text-align: right;
-        }
-
-        .bullet-list li i {
-            color: #38bdf8;
-            font-size: 24px;
-            position: absolute;
-            right: 0;
-            top: 4px;
-        }
-        
-        .bullet-list li strong {
-            color: #38bdf8;
-            font-weight: 700;
-        }
-
-        /* Tiled Layouts */
-        .two-column.tiled {
-            align-items: stretch;
-        }
-
-        .two-column.tiled > div {
             background-color: #0f172a;
-            border-radius: 16px;
-            border: 1px solid #334155;
-            padding: 35px;
-            text-align: right;
-            box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.02);
-            direction: rtl;
-            transition: all 0.3s ease;
-        }
-        
-        .two-column.tiled > div:hover {
-            border-color: #38bdf8;
-            transform: translateY(-4px);
-        }
-
-        .two-column.tiled h3 {
-            color: #38bdf8;
-            font-size: 28px;
-        }
-
-        .image-container {
-            height: 380px;
-            overflow: hidden;
-            border-radius: 16px;
-            border: 2px solid #334155;
-            position: relative;
-            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
-        }
-
-        .image-container img {
-            height: 100%;
-            object-fit: cover;
-            width: 100%;
-            transition: transform 0.5s ease;
-        }
-
-        .image-container:hover img {
-            transform: scale(1.03);
-        }
-
-        /* Bleed Image Layout - Strict Grid */
-        .slide-container.bleed-image-layout {
-            align-items: start;
-            display: grid;
-            gap: 0;
-            grid-template-columns: 55% 45%;
-            padding: 0;
-        }
-
-        .slide-container.bleed-image-layout > .content-container {
-            padding: 60px 80px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            height: 100%;
-        }
-
-        .slide-container.bleed-image-layout > .image-container {
-            height: 720px;
-            width: 100%;
-            border: none;
-            border-radius: 0;
-        }
-
-        .slide-container.bleed-image-layout img.bleed-image-side {
-            height: 100%;
-            object-fit: cover;
-            width: 100%;
-        }
-
-        /* Tile Layouts */
-        .tiled-content {
-            display: grid;
-            gap: 24px;
-            grid-template-columns: repeat(3, 1fr);
-            width: 100%;
-        }
-
-        .tile {
-            background-color: #0f172a;
-            border-radius: 16px;
-            border: 1px solid #334155;
-            display: flex;
-            flex-direction: column;
-            padding: 24px;
-            direction: rtl;
-            text-align: right;
-            transition: all 0.3s ease;
-        }
-
-        .tile:hover {
-            border-color: #38bdf8;
-            transform: translateY(-4px);
-        }
-
-        .tile .icon-container {
-            align-items: center;
-            background-color: rgba(56, 189, 248, 0.08);
-            border-radius: 12px;
-            color: #38bdf8;
-            display: flex;
-            font-size: 26px;
-            height: 56px;
-            justify-content: center;
-            width: 56px;
-            margin-bottom: 16px;
-        }
-        
-        .tile .main-title {
             color: #f8fafc;
-            font-size: 21px;
-            font-weight: 700;
-            margin-bottom: 8px;
-        }
-
-        /* Quote Layout */
-        .quote-layout {
-            margin: 0 auto;
-            text-align: center;
-            width: 90%;
-            direction: rtl;
-        }
-
-        .quote-layout blockquote {
-            color: #f8fafc;
-            font-size: 42px;
-            font-weight: 500;
-            font-family: 'Rubik', sans-serif;
-            line-height: 1.4;
-            margin: 0 0 35px 0;
-            padding: 0 60px;
-            position: relative;
-            text-align: center;
-        }
-
-        .quote-layout blockquote::before,
-        .quote-layout blockquote::after {
-            color: #38bdf8;
-            content: '”';
-            font-size: 140px;
-            line-height: 0;
-            position: absolute;
-            opacity: 0.25;
-            font-family: 'Rubik', sans-serif;
-        }
-
-        .quote-layout blockquote::before {
-            right: 0;
-            top: 40px;
-        }
-
-        .quote-layout blockquote::after {
-            bottom: -10px;
-            left: 0;
-        }
-
-        .quote-layout cite {
-            color: #94a3b8;
-            font-size: 22px;
-            font-style: normal;
-            font-weight: 400;
-        }
-
-        /* Q&A Layout with strict center alignment across all elements */
-        .qa-layout {
-            margin: 0 auto;
-            text-align: center;
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            direction: rtl;
-        }
-
-        .qa-layout h2 {
-            font-size: 64px;
-            margin-bottom: 20px;
-            text-align: center;
-        }
-
-        .qa-layout p {
-            font-size: 24px;
-            text-align: center;
-            color: #cbd5e1;
-            margin-bottom: 30px;
         }
         
-        .qa-layout .contact-info {
-            background-color: #0f172a;
-            border: 1px solid #334155;
-            padding: 15px 40px;
-            border-radius: 9999px;
-            color: #38bdf8;
-            font-size: 20px;
-            font-weight: 500;
-            text-align: center;
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
         }
 
-        /* Tiled Images Layout */
-        .image-tile {
-            flex: 1;
-            text-align: right;
-            direction: rtl;
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
         }
 
-        .image-tile .image-wrapper {
-            height: 190px;
-            margin-bottom: 16px;
-            border-radius: 12px;
-            overflow: hidden;
-            border: 1px solid #334155;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-        }
-        
-        .image-tile .image-wrapper img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
         }
 
-        /* Section Title Layout (Centered) */
-        .section-title-layout {
-            align-items: center;
-            display: flex;
-            flex-direction: column;
-            height: 100%;
-            justify-content: center;
-            text-align: center;
-            width: 100%;
-            direction: rtl;
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+        .bg-animate {
+            background: linear-gradient(-45deg, #0f172a, #1e293b, #0f172a, #172554);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
         }
 
-        .section-title-layout h2 {
-            font-size: 64px;
-            margin-bottom: 20px;
-            text-align: center;
-        }
-
-        .section-title-layout p {
-            font-size: 24px;
-            margin: 0 auto;
-            max-width: 800px;
-            text-align: center;
-            color: #94a3b8;
-        }
-
-        .section-title-layout hr {
-            background-color: #38bdf8;
-            border: none;
-            height: 4px;
-            margin: 25px auto;
-            width: 100px;
-            border-radius: 2px;
-        }
-
-        /* Inline formatting utility to isolate English words inside RTL text */
-        span.eng-isolate {
-            direction: ltr;
-            unicode-bidi: isolate;
-            display: inline-block;
-            color: #38bdf8;
-            font-weight: 500;
-        }
-
-        /* Attributions slide styling */
-        .attribution-list {
-            list-style: none;
-            margin: 0;
-            padding: 0;
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-
-        .attribution-list__item {
-            align-items: center;
-            border-bottom: 1px solid #334155;
-            display: grid;
-            gap: 25px;
-            grid-template-columns: 90px 1fr;
-            padding-bottom: 15px;
-        }
-
-        .attribution-list__item:last-child {
-            border-bottom: none;
-            padding-bottom: 0;
-        }
-
-        .attribution-list__item .attribution__thumbnail {
-            height: 50px;
-            width: 90px;
-            border-radius: 6px;
-            overflow: hidden;
-            border: 1px solid #334155;
-        }
-
-        .attribution__thumbnail img {
-            height: 100%;
-            object-fit: cover;
-            width: 100%;
-        }
-
-        .attribution__details {
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-        }
-
-        .attribution__details p {
-            margin: 0;
-            font-size: 14px;
-            color: #94a3b8;
-        }
-
-        .attribution__details .attribution__title {
-            color: #f8fafc;
-            font-weight: 500;
-            font-size: 16px;
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
         }
     </style>
 </head>
-<body>
+<body class="antialiased overflow-x-hidden selection:bg-blue-500 selection:text-white">
 
-<!-- Slide 1: Title_Slide -->
-<div class="slide-container" id="slide1">
-    <div class="title-layout">
-        <h1><span class="highlight">אחריות</span> מול <span class="highlight">סמכות</span></h1>
-        <p class="subtitle">הבנת קו התפר העדין שבין החובה המקצועית לבין הכוח הניהולי בהובלת משמרת במחלקה</p>
-    </div>
-</div>
+    <nav class="fixed w-full z-50 glass-panel border-b border-white/5 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                
+                <!-- לוגו מותאם -->
+                <div class="flex items-center gap-3">
+                    <img src="לוגו פיתוח מקצועי.png" alt="לוגו פיתוח מקצועי" onerror="this.src='https://placehold.co/100x100/1e293b/3b82f6?text=Logo'" class="h-12 w-12 rounded-full border-2 border-blue-500/50 shadow-[0_0_15px_rgba(59,130,246,0.3)] object-cover">
+                    <div class="flex flex-col">
+                        <span class="font-bold text-xl tracking-wide bg-gradient-to-r from-blue-400 to-cyan-300 bg-clip-text text-transparent">
+                            אחות מרכזת
+                        </span>
+                        <span class="text-xs text-gray-400 font-medium tracking-wider">פיתוח מקצועי <i class="fas fa-user-nurse text-blue-400"></i></span>
+                    </div>
+                </div>
 
-<!-- Slide 2: Section_Title -->
-<div class="slide-container" id="slide2">
-    <div class="section-title-layout">
-        <hr>
-        <h2>הגדרות יסוד</h2>
-        <p>מבינים את ההבדל כדי להוביל נכון, לנהל סיכונים ולהבטיח רצף טיפולי מיטבי.</p>
-    </div>
-</div>
+                <!-- תפריט דסקטופ -->
+                <div class="hidden md:flex space-x-8 space-x-reverse items-center">
+                    <a href="#home" class="text-gray-300 hover:text-white transition-colors text-sm font-medium">ראשי</a>
+                    <a href="#about" class="text-gray-300 hover:text-white transition-colors text-sm font-medium">תכירו אותי</a>
+                    <a href="#simulations" class="text-gray-300 hover:text-white transition-colors text-sm font-medium">סימולציות ותרגילים</a>
+                    <a href="#learning" class="text-gray-300 hover:text-white transition-colors text-sm font-medium">תוצרי למידה</a>
+                    <a href="#assessments" class="text-gray-300 hover:text-white transition-colors text-sm font-medium">שאלונים והערכה</a>
+                    <a href="#contact" class="bg-blue-600/20 hover:bg-blue-600/40 text-blue-400 border border-blue-500/30 px-5 py-2 rounded-full transition-all text-sm font-bold shadow-[0_0_10px_rgba(37,99,235,0.2)] hover:shadow-[0_0_20px_rgba(37,99,235,0.4)]">
+                        יצירת קשר
+                    </a>
+                </div>
 
-<!-- Slide 3: Two_Column_Tiled_Text (Hebrew definitions with isolated English terminology) -->
-<div class="slide-container" id="slide3">
-    <h2 class="slide-title">שני צדי המטבע: מה ההבדל?</h2>
-    <div class="content-area">
-        <div class="two-column tiled">
-            <div>
-                <h3><i class="fa-solid fa-clipboard-list" style="margin-left:12px;"></i>אחריות <span class="eng-isolate">(Responsibility)</span></h3>
-                <p>החובה הנגזרת מתפקידך לוודא שדברים מתבצעים. זוהי המחויבות האישית והמקצועית שלך כלפי המטופלים, הצוות, והארגון.</p>
-                <p><strong>לדוגמה:</strong> חובתך כאחראית לוודא שכלל המטופלים מקבלים את הטיפול התרופתי בזמן ושהמחלקה פועלת על פי נהלים ותהליכי עבודה.</p>
-            </div>
-            <div>
-                <h3><i class="fa-solid fa-gavel" style="margin-left:12px;"></i>סמכות <span class="eng-isolate">(Authority)</span></h3>
-                <p>הכוח, הזכות והלגיטימציה שניתנו לך כדי לקבל החלטות, להפעיל משאבים, להקצות משימות ולתת הנחיות על מנת לממש את האחריות.</p>
-                <p><strong>לדוגמה:</strong> הזכות הניהולית שלך לשנות את סידור העבודה בזמן אמת, לקרוא לרופא תורן או לאצול משימות לאנשי צוות אחרים.</p>
+                <!-- כפתור תפריט מובייל -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gray-300 hover:text-white focus:outline-none p-2">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
             </div>
         </div>
-    </div>
-</div>
 
-<!-- Slide 4: Bleed_Image_Right -->
-<div class="slide-container bleed-image-layout" id="slide4">
-    <div class="content-container">
-        <h2 class="slide-title">היקף <span class="highlight">האחריות</span> החדש שלך</h2>
-        <div class="content-area">
-            <p>כאחות מן השורה, האחריות שלך ממוקדת במטופלים שבאחריותך האישית. <strong>כאחראית משמרת, האחריות מתרחבת לראייה המערכתית:</strong></p>
-            <ul style="padding-right: 20px; margin-bottom: 20px; list-style-type: disc;">
-                <li style="margin-bottom: 10px; color: #cbd5e1;">הבטחת רצף הטיפול המחלקתי כולו.</li>
-                <li style="margin-bottom: 10px; color: #cbd5e1;">ניהול סיכונים ובטיחות הטיפול.</li>
-                <li style="margin-bottom: 10px; color: #cbd5e1;">פיקוח על יישום נהלים קליניים ואומדנים תקופתיים.</li>
-                <li style="margin-bottom: 10px; color: #cbd5e1;">תמיכה מקצועית ורגשית בצוות הסיעודי במשמרת.</li>
-            </ul>
-            <p>זכרי: האחריות הכוללת נשארת שלך, גם כאשר את אולת משימה לביצוע על ידי איש צוות אחר תחת פיקוחך.</p>
-        </div>
-    </div>
-    <div class="image-container">
-        <!-- High Quality Nursing Responsibility Image with Fallback -->
-        <img class="bleed-image-side" alt="אחות קלינית בוחנת קובץ נתונים" src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null; this.src='https://placehold.co/600x720/1e293b/38bdf8?text=%d7%90%d7%97%d7%a8%d7%99%d7%95%d7%aa+%d7%a7%d7%9c%d7%99%d7%a0%d7%99%d7%aa';">
-    </div>
-</div>
-
-<!-- Slide 5: Image_Right_Text_Left (RTL Adapted: Image on Left, Text on Right) -->
-<div class="slide-container" id="slide5">
-    <h2 class="slide-title">גבולות <span class="highlight">הסמכות</span> שלך</h2>
-    <div class="content-area">
-        <div class="two-column">
-            <div class="content-container">
-                <p>הסמכות מעניקה לך את הכלים הניהוליים לבצע את תפקידך כראוי ולנווט את המחלקה בצורה יעילה ובטוחה:</p>
-                <div class="bullet-list">
-                    <ul>
-                        <li>
-                            <i class="fa-solid fa-users-gear"></i> 
-                            <strong>הקצאת משאבים:</strong> ויסות כוח אדם ושינוי צוותי עבודה בהתאם לעומסים המשתנים ובזמן אמת במשמרת.
-                        </li>
-                        <li>
-                            <i class="fa-solid fa-stethoscope"></i> 
-                            <strong>קבלת החלטות קליניות:</strong> התערבות מהירה, זיהוי חריגים וקביעת סדרי עדיפויות טיפוליים במקרי חירום.
-                        </li>
-                        <li>
-                            <i class="fa-solid fa-arrow-right-arrow-left"></i> 
-                            <strong>ניהול תנועת חולים פנימית:</strong> סמכות מלאה להעביר מטופלים בין חדרים בתוך המחלקה, כגון קירוב מטופל מורכב או מסוכן לתחנת האחיות לצורך השגחה הדוקה.
-                        </li>
-                    </ul>
-                </div>
-            </div>
-            <div class="image-container">
-                <!-- High Quality Medical Environment Image with Fallback -->
-                <img alt="אחות מנהלת טיפול ומכוונת במחלקה" src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null; this.src='https://placehold.co/600x400/1e293b/38bdf8?text=%d7%a1%d7%9e%d7%9b%d7%95%d7%aa+%d7%a0%d7%99%d7%94%d7%95%d7%9c%d7%99%d7%aa';">
+        <!-- תפריט מובייל נפתח -->
+        <div id="mobile-menu" class="hidden md:hidden glass-panel border-t border-white/5">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 flex flex-col">
+                <a href="#home" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">ראשי</a>
+                <a href="#about" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">תכירו אותי</a>
+                <a href="#simulations" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">סימולציות ותרגילים</a>
+                <a href="#learning" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">תוצרי למידה</a>
+                <a href="#assessments" class="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium">שאלונים והערכה</a>
+                <a href="#contact" class="text-blue-400 font-bold block px-3 py-2 rounded-md text-base">יצירת קשר</a>
             </div>
         </div>
-    </div>
-</div>
+    </nav>
 
-<!-- Slide 6: Quote -->
-<div class="slide-container" id="slide6">
-    <div class="content-area">
-        <div class="two-column" style="align-items: center; height: 100%;">
-            <div style="flex: 1;">
-                <div class="quote-layout" style="width: 100%; padding: 0;">
-                    <blockquote style="font-size: 38px; padding: 0 40px; margin-bottom: 25px;">סמכות אפשר לאצול לאחרים, אך אחריות נשארת תמיד שלך.</blockquote>
-                    <cite>— כלל יסוד בניהול מנהיגותי ומקצועי במערכת הבריאות</cite>
+    <section id="home" class="relative min-h-screen flex items-center pt-20 bg-animate overflow-hidden">
+        <!-- אלמנטים גרפיים ברקע -->
+        <div class="absolute top-1/4 -right-20 w-72 h-72 bg-blue-600 rounded-full mix-blend-multiply filter blur-[100px] opacity-20 animate-pulse"></div>
+        <div class="absolute bottom-1/4 -left-20 w-72 h-72 bg-cyan-600 rounded-full mix-blend-multiply filter blur-[100px] opacity-20 animate-pulse delay-700"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="text-center max-w-4xl mx-auto">
+                <span class="reveal inline-block py-1 px-3 rounded-full bg-blue-900/50 border border-blue-500/30 text-blue-300 text-sm font-semibold mb-6">
+                    <i class="fas fa-heartbeat mr-2"></i> קידום מצוינות קלינית
+                </span>
+                <h1 class="reveal delay-100 text-5xl md:text-7xl font-extrabold tracking-tight mb-8 leading-tight">
+                    מובילה צוותים למצוינות <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-300 to-blue-500">
+                        באמצעות למידה וחדשנות
+                    </span>
+                </h1>
+                <p class="reveal delay-200 text-lg md:text-xl text-gray-400 mb-10 max-w-2xl mx-auto leading-relaxed">
+                    כאחות מרכזת פיתוח מקצועי, החזון שלי הוא להעצים את הצוות הסיעודי, לקדם בטיחות ומקצועיות, ולהטמיע שיטות הדרכה מתקדמות מבוססות סימולציה וטכנולוגיה.
+                </p>
+                <div class="reveal delay-300 flex flex-col sm:flex-row justify-center gap-4">
+                    <a href="#simulations" class="bg-blue-600 hover:bg-blue-500 text-white px-8 py-4 rounded-xl font-bold text-lg transition-all transform hover:-translate-y-1 shadow-[0_10px_20px_rgba(37,99,235,0.3)] flex items-center justify-center gap-2">
+                        לצפייה בסימולציות <i class="fas fa-arrow-left"></i>
+                    </a>
+                    <a href="#contact" class="glass-panel hover:bg-white/5 text-white px-8 py-4 rounded-xl font-bold text-lg transition-all border border-white/10 flex items-center justify-center">
+                        יצירת קשר
+                    </a>
                 </div>
-            </div>
-            <div class="image-container" style="flex: 1; height: 400px;">
-                <!-- High Quality Nurse Image for Quote Slide -->
-                <img alt="אחות בכירה ומנהיגות מקצועית" src="https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null; this.src='https://placehold.co/600x400/1e293b/38bdf8?text=%d7%9e%d7%a0%d7%94%d7%99%d7%92%d7%95%d7%aa';">
             </div>
         </div>
-    </div>
-</div>
-
-<!-- Slide 7: Styled_Bullet_Points -->
-<div class="slide-container" id="slide7">
-    <h2 class="slide-title">מבחן המציאות 1: משבר כוח אדם פתאומי</h2>
-    <div class="content-area">
-        <div class="bullet-list">
-            <ul>
-                <li>
-                    <i class="fa-solid fa-triangle-exclamation"></i>
-                    <strong>התרחיש:</strong> שעה לפני תחילת המשמרת, אחות מודיעה על מחלה. המחלקה בתפוסה מלאה וישנם שני מטופלים מורכבים הדורשים השגחה צמודה.
-                </li>
-                <li>
-                    <i class="fa-solid fa-clipboard-check"></i>
-                    <strong>האחריות שלך:</strong> להבטיח שכל המטופלים יקבלו טיפול בטוח, מקצועי ובזמן, תוך שמירה על רמות בטיחות גבוהות למרות החוסר בצוות.
-                </li>
-                <li>
-                    <i class="fa-solid fa-bolt"></i>
-                    <strong>הסמכות שלך:</strong> להפעיל שיקול דעת ולבצע חלוקת עבודה חדשה המותאמת למצב החדש, להנחות על תיעדוף משימות קריטיות ודחיית משימות שגרתיות לא דחופות.
-                </li>
-                <li>
-                    <i class="fa-solid fa-phone-volume"></i>
-                    <strong>מימוש הסמכות:</strong> לפנות לאחות כללית / מנהלת תורנית לעזרה, ולהיות בקשר עם אחות אחראית משמרת במיון לגבי קצב קליטת החולים במחלקה עד להתייצבות המחלקה.
-                </li>
-            </ul>
+        
+        <!-- כפתור גלילה מטה -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce hidden md:block">
+            <a href="#about" class="text-gray-400 hover:text-white">
+                <i class="fas fa-chevron-down text-2xl"></i>
+            </a>
         </div>
-    </div>
-</div>
+    </section>
 
-<!-- Slide 8: Tiled_Text_With_Icons -->
-<div class="slide-container" id="slide8">
-    <h2 class="slide-title">מבחן המציאות 2: דילמות שכיחות במשמרת</h2>
-    <div class="content-area">
-        <div class="tiled-content">
-            <div class="tile">
-                <div class="icon-container"><i class="fa-solid fa-heart-pulse"></i></div>
-                <h3 class="main-title">מטופל מידרדר</h3>
-                <p><strong>אחריות:</strong> זיהוי מיידי של ההידרדרות, ריכוז מאמצי הטיפול ומניעת פגיעה ביתר מטופלי המחלקה.</p>
-                <p style="margin-top: 10px;"><strong>סמכות:</strong> קריאה מיידית לרופא, קריאה לצוות החייאה.</p>
-            </div>
-            <div class="tile">
-                <div class="icon-container"><i class="fa-solid fa-user-shield"></i></div>
-                <h3 class="main-title">עימות עם משפחה</h3>
-                <p><strong>אחריות:</strong> שמירה על שלום וביטחון הצוות, הרגעת הרוחות ומניעת הפרעה למטופלים האחרים.</p>
-                <p style="margin-top: 10px;"><strong>סמכות:</strong> קביעת גבולות ברורים, הרחקת גורמים מפריעים, הזעקת קב"ט או הפעלת קוד אלימות במידת הצורך.</p>
-            </div>
-            <div class="tile">
-                <div class="icon-container"><i class="fa-solid fa-people-arrows"></i></div>
-                <h3 class="main-title">העברת משמרת</h3>
-                <p><strong>אחריות:</strong> מעבר מדויק, רציף ומסודר של כלל המידע הקליני הקריטי לצוות הנכנס ללא שום פערי מידע.</p>
-                <p style="margin-top: 10px;"><strong>סמכות:</strong> הקפאת פעילויות לא דחופות ודרישה מהצוות להתמקד בהעברת הדיווח בצורה מרוכזת ושקטה.</p>
-            </div>
-        </div>
-    </div>
-</div>
+    <section id="about" class="py-24 relative z-10 bg-slate-900/50 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row gap-16 items-center">
+                
+                <!-- תמונה/פרופיל ויזואלי -->
+                <div class="w-full lg:w-1/2 reveal">
+                    <div class="relative group">
+                        <div class="absolute -inset-1 bg-gradient-to-r from-blue-600 to-cyan-600 rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200"></div>
+                        <div class="relative rounded-2xl overflow-hidden glass-panel aspect-[4/5] sm:aspect-square flex items-center justify-center p-2">
+                            <img src="תמונה פיתוח מקצועי.png" alt="תמונת פרופיל" onerror="this.src='https://placehold.co/600x600/1e293b/3b82f6?text=Profile+Image'" class="w-full h-full object-cover rounded-xl filter grayscale group-hover:grayscale-0 transition-all duration-700">
+                            
+                            <div class="absolute bottom-6 right-6 glass-panel px-4 py-2 rounded-lg border-l-4 border-blue-500 flex items-center gap-3 shadow-2xl">
+                                <i class="fas fa-certificate text-blue-400 text-2xl"></i>
+                                <div>
+                                    <div class="text-white font-bold">הדרכה קלינית</div>
+                                    <div class="text-xs text-gray-300">הסמכה מתקדמת</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-<!-- Slide 9: Tiled_Images -->
-<div class="slide-container" id="slide9">
-    <h2 class="slide-title">מפתחות להצלחה בתפקיד</h2>
-    <div class="content-area">
-        <div class="tiled-content">
-            <div class="image-tile">
-                <div class="image-wrapper">
-                    <!-- High quality collaboration image -->
-                    <img alt="שיתוף פעולה רפואי ועבודת צוות" src="https://images.unsplash.com/photo-1504813184591-015578c77241?auto=format&fit=crop&w=400&q=80" onerror="this.onerror=null; this.src='https://placehold.co/400x190/1e293b/38bdf8?text=%d7%a9%d7%aa%d7%95%d7%a3+%d7%a4%d7%a2%d7%95%d7%9c%d7%94';">
+                <!-- טקסט הפרופיל -->
+                <div class="w-full lg:w-1/2">
+                    <div class="reveal">
+                        <h2 class="text-sm font-bold text-blue-400 tracking-widest uppercase mb-2">תכירו אותי</h2>
+                        <h3 class="text-3xl md:text-4xl font-bold mb-6 text-white">אחות, מחנכת קלינית, ומובילת דרך.</h3>
+                    </div>
+                    <p class="reveal delay-100 text-gray-400 text-lg mb-6 leading-relaxed">
+                        בתפקידי כמרכזת פיתוח מקצועי, אני מנהלת את מערך ההכשרה וההדרכה של הצוות הסיעודי במחלקה. העבודה שלי משלבת ידע קליני מעמיק עם פדגוגיה מתקדמת.
+                    </p>
+                    <p class="reveal delay-200 text-gray-400 text-lg mb-8 leading-relaxed">
+                        אני מאמינה שלמידה משמעותית מתרחשת דרך התנסות מעשית, סימולציות, וסביבה בטוחה המאפשרת חשיבה ביקורתית והתפתחות מקצועית מתמדת.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-4 reveal delay-300 mb-8">
+                        <div class="glass-panel p-4 rounded-xl border border-white/5">
+                            <i class="fas fa-users text-blue-400 text-2xl mb-2 block"></i>
+                            <div class="font-bold text-white text-lg">פיתוח צוותים</div>
+                            <div class="text-sm text-gray-400">הכשרת עשרות אחיות</div>
+                        </div>
+                        <div class="glass-panel p-4 rounded-xl border border-white/5">
+                            <i class="fas fa-laptop-medical text-cyan-400 text-2xl mb-2 block"></i>
+                            <div class="font-bold text-white text-lg">למידה מתוקשבת</div>
+                            <div class="text-sm text-gray-400">פיתוח לומדות ומשחקים</div>
+                        </div>
+                    </div>
+
+                    <!-- כפתור קורות חיים -->
+                    <div class="reveal delay-300">
+                        <a href="https://ani-x7l3.vercel.app/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 px-6 py-4 bg-gradient-to-r from-red-600/20 to-orange-600/20 hover:from-red-600/40 hover:to-orange-600/40 border border-red-500/30 rounded-xl text-white font-bold transition-all shadow-[0_0_15px_rgba(239,68,68,0.15)] hover:shadow-[0_0_25px_rgba(239,68,68,0.3)]">
+                            <i class="fas fa-id-card text-xl text-red-400"></i>
+                            לצפייה בקורות החיים שלי
+                            <i class="fas fa-external-link-alt text-sm text-gray-400 mr-2"></i>
+                        </a>
+                    </div>
                 </div>
-                <h3 style="font-size:22px; color:#38bdf8;">שיתוף פעולה</h3>
-                <p>הסמכות איננה כלי להטלת מרות, אלא כלי לרתימת הצוות למען מטרה משותפת ובניית אמון הדדי איתן.</p>
-            </div>
-            <div class="image-tile">
-                <div class="image-wrapper">
-                    <!-- High quality clinical control/monitoring image -->
-                    <img alt="ניטור קליני ומעקב מדדים" src="https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=400&q=80" onerror="this.onerror=null; this.src='https://placehold.co/400x190/1e293b/38bdf8?text=%d7%91%d7%a7%d7%a8%d7%94+%d7%a7%d7%9c%d7%99%d7%a0%d7%99%d7%aa';">
-                </div>
-                <h3 style="font-size:22px; color:#38bdf8;">בקרה קלינית</h3>
-                <p>על אחראית המשמרת להישאר תמיד "עם האצבע על הדופק", לפקח על התקדמות העבודה ולבצע בקרות שוטפות.</p>
-            </div>
-            <div class="image-tile">
-                <div class="image-wrapper">
-                    <!-- High quality delicate balance / leadership image -->
-                    <img alt="ניהול מאוזן והובלת אנשים" src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=400&q=80" onerror="this.onerror=null; this.src='https://placehold.co/400x190/1e293b/38bdf8?text=%d7%90%d7%99%d7%96%d7%95%d7%9f';">
-                </div>
-                <h3 style="font-size:22px; color:#38bdf8;">איזון עדין</h3>
-                <p>האמנות של הובלה מנהיגותית: ניווט חכם ורגיש בין הפעלת הסמכות הניהולית לבין הכלה ותמיכה בצוות.</p>
             </div>
         </div>
-    </div>
-</div>
+    </section>
 
-<!-- Slide 10: Section_Title -->
-<div class="slide-container" id="slide10">
-    <div class="section-title-layout">
-        <hr>
-        <h2>מעבר להגדרות: <span class="highlight">מחויבות אישית</span></h2>
-        <p>הדלק הפנימי שמניע מנהיגות קלינית אמיתית, גם כשהמשמרת הופכת מאתגרת ומורכבת במיוחד.</p>
-    </div>
-</div>
+    <section id="simulations" class="py-24 relative z-10 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <h2 class="text-sm font-bold text-blue-400 tracking-widest uppercase mb-2">למידה חווייתית</h2>
+                <h3 class="text-3xl md:text-4xl font-bold mb-4">סימולציות ותרגילים קליניים</h3>
+                <p class="text-gray-400 text-lg">אוסף תרגילים ומשחקים קליניים שפיתחתי במטרה להטמיע יעלים של בטיחות הטיפול, מיומנויות תקשורת והתמודדות עם מצבי חירום.</p>
+            </div>
 
-<!-- Slide 11: Tiled_Text_With_Icons -->
-<div class="slide-container" id="slide11">
-    <h2 class="slide-title">מעגלי המחויבות של אחראית המשמרת</h2>
-    <div class="content-area">
-        <div class="tiled-content">
-            <div class="tile">
-                <div class="icon-container"><i class="fa-solid fa-hand-holding-heart"></i></div>
-                <h3 class="main-title">מחויבות למטופל</h3>
-                <p>הצבת בטיחות וכבוד המטופל בראש סדר העדיפויות. תפקוד כסנגורית קלינית ראשית עבור המטופל ומשפחתו, והבטחת טיפול הומני, איכותי ובלתי מתפשר.</p>
-            </div>
-            <div class="tile">
-                <div class="icon-container"><i class="fa-solid fa-users"></i></div>
-                <h3 class="main-title">מחויבות לצוות</h3>
-                <p>להיות העוגן המקצועי והרגשי עבור הצוות הסיעודי והכוחות המסייעים במשמרת. ליווי מקצועי, יצירת אקלים בטוח ומתן גיבוי מלא ברגעים קשים.</p>
-            </div>
-            <div class="tile">
-                <div class="icon-container"><i class="fa-solid fa-hospital"></i></div>
-                <h3 class="main-title">מחויבות למקצוע</h3>
-                <p>ייצוג מכובד של מקצוע הסיעוד ונהלי המוסד. שמירה קפדנית על אתיקה רפואית, נהלי עבודה, שאיפה מתמדת למצוינות, ולמידה מכל אירוע חריג במחלקה.</p>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Slide 12: Image_Right_Text_Left (Walk the Talk - High Quality Team Discussion Image) -->
-<div class="slide-container" id="slide12">
-    <h2 class="slide-title">דוגמה אישית <span class="eng-isolate">(Walk the Talk)</span></h2>
-    <div class="content-area">
-        <div class="two-column">
-            <div class="content-container">
-                <p>מחויבות אישית מנהיגותית נמדדת במעשים היומיומיים שלך על רצפת המחלקה, המשמשים מודל לחיקוי עבור כלל חברי הצוות:</p>
-                <div class="bullet-list">
-                    <ul>
-                        <li>
-                            <i class="fa-solid fa-person-digging"></i> 
-                            <strong>נוכחות פעילה בשטח:</strong> מתן סיוע מעשי "כתף אל כתף" עם הצוות במשמרת ברגעי עומס, במקום להישאר מרוחקת בעמדת הניהול.
-                        </li>
-                        <li>
-                            <i class="fa-solid fa-shield-halved"></i> 
-                            <strong>תרבות למידה ותחקור:</strong> לקיחת אחריות מלאה על שגיאות, עידוד שקיפות וקידום תרבות של הפקת לקחים בונה ללא האשמות.
-                        </li>
-                        <li>
-                            <i class="fa-solid fa-comments"></i> 
-                            <strong>שיח מקצועי ומכבד:</strong> שמירה על קור רוח, שפה מכבדת ותרבות דיבור מול צוותים רפואיים, מטופלים ובני משפחה גם במצבי לחץ קיצוניים.
-                        </li>
-                    </ul>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- משחק 1: חדר בריחה -->
+                <div class="glass-panel rounded-2xl overflow-hidden reveal group">
+                    <div class="h-48 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-red-500/20 mix-blend-multiply transition-opacity group-hover:opacity-60 z-10"></div>
+                        <img src="https://placehold.co/600x400/1e293b/ef4444?text=Escape+Room" alt="Escape Room" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute bottom-0 right-0 w-full p-4 bg-gradient-to-t from-slate-900 to-transparent z-20">
+                            <span class="text-xs font-medium px-3 py-1 bg-slate-900/80 text-red-400 rounded-full border border-red-500/30 backdrop-blur-sm shadow-lg">
+                                <i class="fas fa-door-closed mr-1"></i> משחק תפקידים
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 relative z-30 bg-slate-800/80 backdrop-blur-md">
+                        <h3 class="text-xl font-bold mb-3">חדר בריחה</h3>
+                        <p class="text-gray-400 text-sm mb-4 leading-relaxed">תרגיל אינטראקטיבי המדמה תרחיש חירום רפואי בו הצוות נדרש לפתור חידות קליניות ולעבוד בשיתוף פעולה תחת לחץ זמן.</p>
+                        <a href="https://targil-mocha.vercel.app/" target="_blank" rel="noopener noreferrer" class="w-full mt-2 py-3 bg-red-500/10 hover:bg-red-500/20 text-red-300 hover:text-white rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 border border-red-500/30">
+                            לכניסה לתרגיל <i class="fas fa-external-link-alt text-xs"></i>
+                        </a>
+                    </div>
                 </div>
-            </div>
-            <div class="image-container">
-                <!-- Extremely matching high-quality medical clinical briefing image -->
-                <img alt="אחראית משמרת מובילה צוות רפואי בדיון קליני" src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80" onerror="this.onerror=null; this.src='https://placehold.co/600x400/1e293b/38bdf8?text=%d7%93%d7%95%d7%92%d7%9e%d7%94+%d7%90%d7%99%d7%a9%d7%99%d7%aa';">
-            </div>
-        </div>
-    </div>
-</div>
 
-<!-- Slide 13: Q&A -->
-<div class="slide-container" id="slide13">
-    <div class="content-area">
-        <div class="qa-layout">
-            <h2>מוכנה לקחת פיקוד?</h2>
-            <p>אחריות, סמכות ומחויבות אישית הן המפתח למנהיגות קלינית מצוינת. הובלה בביטחון, תקשורת מעולה וראייה רחבה יובילו אותך ואת המשמרת שלך להצלחה.</p>
-            <div class="contact-info">
-                <span>יש לך שאלות?</span>
-                <span style="color: #cbd5e1; margin: 0 15px;">|</span>
-                <span>בהצלחה רבה בתפקיד החדש!</span>
+                <!-- משחק 2: סולמות וחבלים -->
+                <div class="glass-panel rounded-2xl overflow-hidden reveal delay-100 group border-blue-500/30 border">
+                    <div class="h-48 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-blue-500/20 mix-blend-multiply transition-opacity group-hover:opacity-60 z-10"></div>
+                        <img src="https://placehold.co/600x400/1e293b/3b82f6?text=Snakes+&+Ladders" alt="Snakes & Ladders" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute bottom-0 right-0 w-full p-4 bg-gradient-to-t from-slate-900 to-transparent z-20">
+                            <span class="text-xs font-medium px-3 py-1 bg-blue-900/80 text-blue-300 rounded-full border border-blue-500/30 backdrop-blur-sm shadow-lg">
+                                <i class="fas fa-dice mr-1"></i> מיומנויות מתקדמות
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 relative z-30 bg-slate-800/80 backdrop-blur-md">
+                        <h3 class="text-xl font-bold mb-3 text-blue-400">משחק סולמות וחבלים</h3>
+                        <p class="text-gray-300 text-sm mb-4 leading-relaxed">משחק למידה דיגיטלי המבוסס על "סולמות וחבלים", המאפשר חזרה על נהלים ומיומנויות סיעודיות בצורה חווייתית ותחרותית.</p>
+                        <a href="https://simulation1-theta.vercel.app/" target="_blank" rel="noopener noreferrer" class="w-full mt-2 py-3 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(37,99,235,0.3)]">
+                            לכניסה לסימולציה <i class="fas fa-external-link-alt text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- משחק 3: הדרכה למדריך קליני -->
+                <div class="glass-panel rounded-2xl overflow-hidden reveal delay-200 group">
+                    <div class="h-48 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-purple-500/20 mix-blend-multiply transition-opacity group-hover:opacity-60 z-10"></div>
+                        <img src="https://placehold.co/600x400/1e293b/a855f7?text=Clinical+Instructor" alt="הדרכה למדריך קליני" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute bottom-0 right-0 w-full p-4 bg-gradient-to-t from-slate-900 to-transparent z-20">
+                            <span class="text-xs font-medium px-3 py-1 bg-slate-900/80 text-purple-400 rounded-full border border-purple-500/30 backdrop-blur-sm shadow-lg">
+                                <i class="fas fa-chalkboard-teacher mr-1"></i> פיתוח מדריכים
+                            </span>
+                        </div>
+                    </div>
+                    <div class="p-6 relative z-30 bg-slate-800/80 backdrop-blur-md">
+                        <h3 class="text-xl font-bold mb-3">סימולציית הדרכה למדריך קליני</h3>
+                        <p class="text-gray-400 text-sm mb-4 leading-relaxed">סימולציה המיועדת להכשרת מדריכים קליניים, המתרגלת מתן משוב, חניכה של אחיות חדשות והתמודדות עם דילמות הדרכה במחלקה.</p>
+                        <a href="https://hadracha.vercel.app/" target="_blank" rel="noopener noreferrer" class="w-full mt-2 py-3 bg-purple-500/10 hover:bg-purple-500/20 text-purple-300 hover:text-white rounded-xl text-sm font-bold transition-all flex items-center justify-center gap-2 border border-purple-500/30">
+                            לכניסה לסימולציה <i class="fas fa-external-link-alt text-xs"></i>
+                        </a>
+                    </div>
+                </div>
             </div>
         </div>
-    </div>
-</div>
+    </section>
 
-<!-- Slide 14: Slide Attributions -->
-<div class="slide-container slide-attributions" id="slide14">
-    <h2 class="slide-title">מקורות תמונות מורשים ומאושרים</h2>
-    <div class="content-area">
-        <ul class="attribution-list">
-            <li class="attribution-list__item">
-                <div class="attribution__thumbnail">
-                    <img alt="תצוגת אומדן ואחריות קלינית" src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=90&q=80" onerror="this.onerror=null; this.src='https://placehold.co/90x50/1e293b/38bdf8';">
-                </div>
-                <div class="attribution__details">
-                    <p class="attribution__title">שקף 4 - אחות בוחנת תיק רפואי (היקף האחריות)</p>
-                    <p>מקור: Unsplash, יוצר: Hush Naidoo Jade Photography</p>
-                </div>
-            </li>
-            <li class="attribution-list__item">
-                <div class="attribution__thumbnail">
-                    <img alt="סביבה רפואית ממוחשבת" src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=90&q=80" onerror="this.onerror=null; this.src='https://placehold.co/90x50/1e293b/38bdf8';">
-                </div>
-                <div class="attribution__details">
-                    <p class="attribution__title">שקף 5 - אחות מנהלת טיפול ומכוונת במחלקה (גבולות הסמכות)</p>
-                    <p>מקור: Unsplash, יוצר: SJ Objio</p>
-                </div>
-            </li>
-            <li class="attribution-list__item">
-                <div class="attribution__thumbnail">
-                    <img alt="אחות בכירה ומנהיגות מקצועית" src="https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=90&q=80" onerror="this.onerror=null; this.src='https://placehold.co/90x50/1e293b/38bdf8';">
-                </div>
-                <div class="attribution__details">
-                    <p class="attribution__title">שקף 6 - אחות מוסמכת במבט מנהיגותי (ציטוט ניהולי)</p>
-                    <p>מקור: Unsplash, יוצר: Ashkan Forouzani</p>
-                </div>
-            </li>
-            <li class="attribution-list__item">
-                <div class="attribution__thumbnail">
-                    <img alt="עבודת צוות ושיתוף פעולה" src="https://images.unsplash.com/photo-1504813184591-015578c77241?auto=format&fit=crop&w=90&q=80" onerror="this.onerror=null; this.src='https://placehold.co/90x50/1e293b/38bdf8';">
-                </div>
-                <div class="attribution__details">
-                    <p class="attribution__title">שקף 9 - מפתח 1: עבודת צוות ושיתוף פעולה מקצועי (מפתחות להצלחה)</p>
-                    <p>מקור: Unsplash, יוצר: National Cancer Institute</p>
-                </div>
-            </li>
-            <li class="attribution-list__item">
-                <div class="attribution__thumbnail">
-                    <img alt="ניטור ובקרה קלינית" src="https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&w=90&q=80" onerror="this.onerror=null; this.src='https://placehold.co/90x50/1e293b/38bdf8';">
-                </div>
-                <div class="attribution__details">
-                    <p class="attribution__title">שקף 9 - מפתח 2: מעקב ובקרה קלינית אחר מדדים (מפתחות להצלחה)</p>
-                    <p>מקור: Unsplash, יוצר: National Cancer Institute</p>
-                </div>
-            </li>
-            <li class="attribution-list__item">
-                <div class="attribution__thumbnail">
-                    <img alt="מנהיגות ואיזון סיעודי" src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?auto=format&fit=crop&w=90&q=80" onerror="this.onerror=null; this.src='https://placehold.co/90x50/1e293b/38bdf8';">
-                </div>
-                <div class="attribution__details">
-                    <p class="attribution__title">שקף 9 - מפתח 3: מנהיגות ואיזון רגיש במשמרת (מפתחות להצלחה)</p>
-                    <p>מקור: Unsplash, יוצר: National Cancer Institute</p>
-                </div>
-            </li>
-            <li class="attribution-list__item">
-                <div class="attribution__thumbnail">
-                    <img alt="דיון מקצועי והובלת צוות" src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=90&q=80" onerror="this.onerror=null; this.src='https://placehold.co/90x50/1e293b/38bdf8';">
-                </div>
-                <div class="attribution__details">
-                    <p class="attribution__title">שקף 12 - אחות בכירה מובילה ישיבת עדכון וניהול קליני (דוגמה אישית)</p>
-                    <p>מקור: Unsplash, יוצר: National Cancer Institute</p>
-                </div>
-            </li>
-        </ul>
-    </div>
-</div>
+    <section id="learning" class="py-24 relative z-10 bg-slate-900/50 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <h2 class="text-sm font-bold text-blue-400 tracking-widest uppercase mb-2">חומרי עזר</h2>
+                <h3 class="text-3xl md:text-4xl font-bold mb-4">תוצרי למידה והדרכה</h3>
+                <p class="text-gray-400 text-lg">פיתוח ערכות הדרכה, לומדות ונהלים המסייעים לצוות בעבודה השוטפת ובשמירה על סטנדרט טיפול גבוה.</p>
+            </div>
 
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                
+                <!-- לומדות דיגיטליות -->
+                <div class="glass-panel p-8 rounded-2xl reveal hover:bg-slate-800/50 transition-colors border border-cyan-500/20 flex flex-col h-full">
+                    <div class="w-14 h-14 bg-cyan-900/50 rounded-2xl flex items-center justify-center mb-6 border border-cyan-500/30 text-cyan-400 text-2xl">
+                        <i class="fas fa-laptop-medical"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 text-white">לומדות דיגיטליות אינטראקטיביות</h3>
+                    <p class="text-gray-400 mb-6 flex-grow">לומדות קצרות וממוקדות המאפשרות לצוות לרענן ידע מכל מקום ובכל זמן, עם בוחן ידע בסיום.</p>
+                    
+                    <div class="mt-auto bg-slate-900/80 rounded-xl p-4 border border-white/5 mb-4 border-r-4 border-r-cyan-500">
+                        <h4 class="font-bold text-cyan-300 text-sm mb-1">לומדה לדוגמה:</h4>
+                        <p class="text-white font-medium">העברת חולה מורכב מונשם</p>
+                    </div>
+
+                    <a href="https://lomda-jnhe.vercel.app/" target="_blank" rel="noopener noreferrer" class="text-cyan-400 font-bold hover:text-cyan-300 transition-colors flex items-center gap-2 group w-max">
+                        כניסה ללומדה <i class="fas fa-arrow-left transform group-hover:-translate-x-2 transition-transform"></i>
+                    </a>
+                </div>
+
+                <!-- ערכות הדרכה -->
+                <div class="glass-panel p-8 rounded-2xl reveal delay-100 hover:bg-slate-800/50 transition-colors border border-blue-500/20 flex flex-col h-full">
+                    <div class="w-14 h-14 bg-blue-900/50 rounded-2xl flex items-center justify-center mb-6 border border-blue-500/30 text-blue-400 text-2xl">
+                        <i class="fas fa-book-medical"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 text-white">ערכות הדרכה למחלקה</h3>
+                    <p class="text-gray-400 mb-6 flex-grow">קלסרי נהלים, חוברות קליטה לאחות חדשה, וכרטיסיות מידע (Pocket Cards) לשימוש מהיר ליד מיטת המטופל.</p>
+                    
+                    <div class="mt-auto bg-slate-900/80 rounded-xl p-4 border border-white/5 mb-4 border-r-4 border-r-blue-500">
+                        <h4 class="font-bold text-blue-300 text-sm mb-1">מצגת הדרכה:</h4>
+                        <p class="text-white font-medium">אחריות מול סמכות לאחראית משמרת</p>
+                    </div>
+
+                    <a href="אחריות מול סמכות לאחראית משמרת.pdf" target="_blank" rel="noopener noreferrer" class="text-blue-400 font-bold hover:text-blue-300 transition-colors flex items-center gap-2 group w-max">
+                        לצפייה במצגת (PDF) <i class="fas fa-file-pdf mr-1 text-sm"></i> <i class="fas fa-arrow-left transform group-hover:-translate-x-2 transition-transform"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="assessments" class="py-24 relative z-10 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+                <h2 class="text-sm font-bold text-blue-400 tracking-widest uppercase mb-2">בקרת איכות ולמידה</h2>
+                <h3 class="text-3xl md:text-4xl font-bold mb-4">שאלונים והערכה</h3>
+                <p class="text-gray-400 text-lg">כלים לבדיקת אפקטיביות ההדרכה, בחינת ידע מקצועי ומיפוי צרכי למידה בקרב צוות האחיות.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- טופס הערכת אפקטיביות הדרכה -->
+                <div class="glass-panel rounded-2xl overflow-hidden reveal">
+                    <div class="h-2 bg-gradient-to-r from-teal-500 to-emerald-500"></div>
+                    <div class="p-6">
+                        <div class="w-12 h-12 bg-emerald-500/10 rounded-full flex items-center justify-center mb-4 text-emerald-400 text-xl">
+                            <i class="fas fa-clipboard-check"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">הערכת אפקטיביות הדרכה</h3>
+                        <p class="text-gray-400 text-sm mb-6 leading-relaxed">שאלון משוב קצר המועבר לאחר כל סדנה או יום עיון, לבחינת מידת ההבנה, שביעות הרצון מהמרצה והצעות לשיפור הדרכות עתידיות.</p>
+                        <a href="https://amishmert.vercel.app/" target="_blank" rel="noopener noreferrer" class="w-full py-3 bg-white/5 hover:bg-white/10 rounded-xl text-sm font-medium transition-colors flex items-center justify-center gap-2 border border-white/10">
+                            צפה בטופס <i class="fas fa-arrow-left text-xs"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- מבדק ידע -->
+                <div class="glass-panel rounded-2xl overflow-hidden reveal delay-100">
+                    <div class="h-2 bg-gradient-to-r from-blue-500 to-indigo-500"></div>
+                    <div class="p-6">
+                        <div class="w-12 h-12 bg-blue-500/10 rounded-full flex items-center justify-center mb-4 text-blue-400 text-xl">
+                            <i class="fas fa-file-medical-alt"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">מבחן ידע קליני</h3>
+                        <p class="text-gray-400 text-sm mb-6 leading-relaxed">מבדק תקופתי (כגון בטיחות הטיפול התרופתי או החייאה) המיועד לוודא בקיאות בנהלים עדכניים ושמירה על רמת מיומנות נדרשת.</p>
+                        <button class="w-full py-3 bg-white/5 cursor-not-allowed opacity-50 rounded-xl text-sm font-medium transition-colors flex items-center justify-center gap-2 border border-white/10">
+                            בקרוב <i class="fas fa-lock text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- סקר צרכים -->
+                <div class="glass-panel rounded-2xl overflow-hidden reveal delay-200">
+                    <div class="h-2 bg-gradient-to-r from-orange-500 to-amber-500"></div>
+                    <div class="p-6">
+                        <div class="w-12 h-12 bg-orange-500/10 rounded-full flex items-center justify-center mb-4 text-orange-400 text-xl">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">מיפוי צרכי הדרכה</h3>
+                        <p class="text-gray-400 text-sm mb-6 leading-relaxed">סקר שנתי המועבר לכלל הצוות במטרה לזהות פערי ידע, נושאים מבוקשים להעשרה, ובניית תוכנית עבודה שנתית מותאמת אישית.</p>
+                        <button class="w-full py-3 bg-white/5 cursor-not-allowed opacity-50 rounded-xl text-sm font-medium transition-colors flex items-center justify-center gap-2 border border-white/10">
+                            בקרוב <i class="fas fa-lock text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="py-24 relative z-10 bg-slate-900/50 border-t border-white/5">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="glass-panel rounded-3xl p-8 md:p-12 border border-blue-500/20 reveal relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-full h-2 bg-gradient-to-r from-blue-600 to-cyan-400"></div>
+                <div class="absolute -right-20 -top-20 w-64 h-64 bg-blue-600/10 rounded-full blur-3xl"></div>
+                
+                <div class="text-center mb-10 relative z-10">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4 text-white">יצירת קשר</h2>
+                    <p class="text-gray-400 text-lg">אשמח לשמוע מכם! לכל שאלה על הדרכות, סימולציות או שיתופי פעולה.</p>
+                </div>
+
+                <form onsubmit="event.preventDefault(); showMessage();" class="space-y-6 relative z-10">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">שם מלא</label>
+                            <input type="text" id="name" required class="w-full bg-slate-900/50 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-400 mb-2">דוא"ל</label>
+                            <input type="email" id="email" required class="w-full bg-slate-900/50 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">נושא הפנייה</label>
+                        <input type="text" id="subject" class="w-full bg-slate-900/50 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-400 mb-2">הודעה</label>
+                        <textarea id="message" rows="4" required class="w-full bg-slate-900/50 border border-white/10 rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"></textarea>
+                    </div>
+
+                    <!-- הודעת מעבר לווצאפ -->
+                    <div id="success-message" class="hidden bg-green-500/20 border border-green-500/50 text-green-400 px-4 py-3 rounded-xl text-center flex items-center justify-center gap-2">
+                        <i class="fas fa-check-circle"></i> מעביר אותך לווצאפ...
+                    </div>
+
+                    <button type="submit" class="w-full bg-gradient-to-r from-[#25D366] to-[#128C7E] hover:from-[#128C7E] hover:to-[#075E54] text-white font-bold py-4 px-8 rounded-xl shadow-lg transition-all transform hover:-translate-y-1 hover:shadow-[#25D366]/50 flex items-center justify-center gap-2 text-lg">
+                        שליחה ישירה בווצאפ <i class="fab fa-whatsapp text-2xl"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-slate-950 py-12 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="flex items-center justify-center gap-3 mb-6">
+                <img src="לוגו פיתוח מקצועי.png" alt="לוגו" onerror="this.src='https://placehold.co/100x100/1e293b/3b82f6?text=Logo'" class="h-10 w-10 rounded-full border border-blue-500/50 object-cover">
+                <span class="font-bold text-xl text-white">
+                    אחות מרכזת פיתוח מקצועי
+                </span>
+            </div>
+            <div class="flex justify-center space-x-6 space-x-reverse mb-8">
+                <a href="#" class="text-gray-500 hover:text-blue-400 transition-colors text-xl">
+                    <i class="fab fa-linkedin"></i>
+                </a>
+                <a href="mailto:example@email.com" class="text-gray-500 hover:text-blue-400 transition-colors text-xl">
+                    <i class="fas fa-envelope"></i>
+                </a>
+            </div>
+            <p class="text-gray-600 text-sm">
+                &copy; 2026 כל הזכויות שמורות. האתר הרשמי של אחות מרכזת פיתוח מקצועי.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // אנימציות גלילה
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealCallback = (entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        };
+        const revealOptions = { threshold: 0.15, rootMargin: "0px 0px -50px 0px" };
+        const revealObserver = new IntersectionObserver(revealCallback, revealOptions);
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // תפריט מובייל
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const navbar = document.getElementById('navbar');
+
+        mobileMenuBtn.addEventListener('click', () => { mobileMenu.classList.toggle('hidden'); });
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => { mobileMenu.classList.add('hidden'); });
+        });
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-slate-900/90', 'shadow-lg');
+                navbar.classList.remove('border-b', 'border-white/5');
+            } else {
+                navbar.classList.remove('bg-slate-900/90', 'shadow-lg');
+                navbar.classList.add('border-b', 'border-white/5');
+            }
+        });
+
+        // פונקציה לשליחת ההודעה לווצאפ
+        function showMessage() {
+            const form = document.querySelector('form');
+            const btn = form.querySelector('button[type="submit"]');
+            const successMsg = document.getElementById('success-message');
+            
+            // איסוף הנתונים מהטופס
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value || 'פנייה מהאתר';
+            const message = document.getElementById('message').value;
+            
+            // אפקט טעינה בכפתור
+            const originalBtnContent = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> מכין הודעה...';
+            btn.disabled = true;
+            btn.classList.add('opacity-70', 'cursor-not-allowed');
+
+            // דימוי טעינה קצרה לפני מעבר לווצאפ
+            setTimeout(() => {
+                // שימי לב: כאן את צריכה להכניס את מספר הטלפון האמיתי שלך
+                // יש לכתוב קידומת 972 ללא ה-0 בהתחלה. למשל: 972521234567
+                const phoneNumber = "972500000000"; 
+                
+                // הכנת הטקסט שיופיע בווצאפ
+                const whatsappText = encodeURIComponent(`שלום, הגעתי מהאתר שלך.\n\n*שם:* ${name}\n*אימייל:* ${email}\n*נושא:* ${subject}\n*הודעה:* ${message}`);
+                
+                // פתיחת חלון ווצאפ חדש
+                window.open(`https://wa.me/${phoneNumber}?text=${whatsappText}`, '_blank');
+                
+                // החזרת הכפתור למצב רגיל
+                successMsg.classList.remove('hidden');
+                btn.innerHTML = originalBtnContent;
+                btn.disabled = false;
+                btn.classList.remove('opacity-70', 'cursor-not-allowed');
+                form.reset(); // איפוס הטופס
+
+                // העלמת הודעת המעבר לאחר מספר שניות
+                setTimeout(() => {
+                    successMsg.classList.add('hidden');
+                }, 4000);
+            }, 800);
+        }
+    </script>
 </body>
 </html>
